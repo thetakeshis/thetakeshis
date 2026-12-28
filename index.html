@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Takeshis News: sin miedo y de forma independiente</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Estilos clásicos de periódico digital años 2000 */
+        body {
+            background-color: #e5e0d5;
+            background-image: linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #111111;
+        }
+
+        .newspaper-container {
+            background-color: #f4f1ea;
+            border: 2px solid #222222;
+            box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.2);
+        }
+
+        .font-serif-retro {
+            font-family: Georgia, "Times New Roman", Times, serif;
+        }
+
+        .retro-link {
+            color: #0000cc;
+            text-decoration: underline;
+        }
+        .retro-link:hover {
+            color: #8b0000;
+            background-color: #e9e4d8;
+        }
+
+        .nav-bar {
+            background-color: #222222;
+            border-top: 2px solid #8b0000;
+            border-bottom: 2px solid #000000;
+        }
+
+        .nav-link {
+            color: #f4f1ea;
+            text-transform: uppercase;
+            font-weight: bold;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+            transition: background-color 0.15s;
+        }
+        .nav-link:hover {
+            background-color: #8b0000;
+            color: #ffffff;
+        }
+
+        .double-border-b {
+            border-bottom: 4px double #222222;
+        }
+
+        .double-border-t {
+            border-top: 4px double #222222;
+        }
+
+        /* Cuadros para fotos */
+        .photo-slot {
+            background-color: #e6e3dc;
+            border: 2px dashed #555555;
+            position: relative;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+            overflow: hidden;
+        }
+        .photo-slot:hover {
+            background-color: #dcd8cf;
+            border-color: #8b0000;
+        }
+        .photo-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Cinta de Última Hora */
+        .marquee-wrapper {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .marquee-text {
+            display: inline-block;
+            padding-left: 100%;
+            animation: scroll-left 22s linear infinite;
+        }
+        .marquee-wrapper:hover .marquee-text {
+            animation-play-state: paused;
+        }
+        @keyframes scroll-left {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-100%); }
+        }
+    </style>
+</head>
+<body class="py-4 px-2 sm:px-6">
+
+    <!-- Contenedor principal estilo periódico -->
+    <div class="newspaper-container max-w-5xl mx-auto">
+
+        <!-- Cabecera / Masthead -->
+        <header class="px-4 sm:px-8 pt-6 pb-4 text-center double-border-b">
+            <div class="text-xs font-bold uppercase tracking-widest text-[#8b0000] mb-1">
+                ★ EDICIÓN INDEPENDIENTE DIGITAL ★
+            </div>
+            <h1 class="font-serif-retro text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-black leading-tight uppercase">
+                Takeshis News: <span class="block sm:inline text-2xl sm:text-4xl md:text-5xl font-bold italic normal-case">sin miedo y de forma independiente</span>
+            </h1>
+            <p class="mt-2 text-sm sm:text-base font-bold text-[#333333] border-t border-b border-gray-400 inline-block px-4 py-1 tracking-wide">
+                Noticias sin censura, las 24 horas.
+            </p>
+        </header>
+
+        <!-- Barra de Navegación Retro -->
+        <nav class="nav-bar flex flex-wrap justify-center sm:justify-start">
+            <a href="#inicio" class="nav-link px-4 py-2.5 border-r border-gray-700">Inicio</a>
+            <a href="#exclusivas" class="nav-link px-4 py-2.5 border-r border-gray-700">Exclusivas</a>
+            <a href="#reportajes" class="nav-link px-4 py-2.5 border-r border-gray-700">Reportajes</a>
+            <a href="#comunidad" class="nav-link px-4 py-2.5 border-r border-gray-700">Comunidad</a>
+            <a href="#archivo" class="nav-link px-4 py-2.5">Archivo</a>
+        </nav>
+
+        <!-- Banner de Última Hora (sin reloj ni hora) -->
+        <div class="bg-[#8b0000] text-white flex items-center border-b-2 border-black">
+            <div class="bg-black text-yellow-300 font-bold text-xs sm:text-sm uppercase px-3 py-1.5 shrink-0 tracking-wider border-r border-white">
+                ÚLTIMA HORA
+            </div>
+            <div class="marquee-wrapper flex-1 text-xs sm:text-sm font-bold py-1.5">
+                <span class="marquee-text">
+                    +++ Takeshi baneado forever: "Dev no me pagó mis 10k, ni el capybara que me gané" +++ 
+                    Exclusiva: Declaraciones sobre la situación de Dev +++ 
+                    Próximo reportaje especial con capturas y fotos +++ 
+                    Expulsiones en Sociale sacuden a la comunidad +++
+                </span>
+            </div>
+        </div>
+
+        <!-- Contenido Principal -->
+        <main id="inicio" class="p-4 sm:p-8">
+
+            <!-- NOTICIA PRINCIPAL (Destacada) -->
+            <article id="exclusivas" class="pb-8 mb-8 double-border-b">
+                <div class="mb-2">
+                    <span class="bg-[#8b0000] text-white text-xs font-bold px-2 py-0.5 uppercase tracking-wider">
+                        Exclusiva Principal
+                    </span>
+                </div>
+                <h2 class="font-serif-retro text-2xl sm:text-4xl font-bold leading-tight text-black mb-4 hover:text-[#8b0000]">
+                    Takeshi baneado forever "Dev no me pagó mis 10k, ni el capybara que me gané"
+                </h2>
+
+                <!-- Gran Cuadro para Foto Principal -->
+                <div class="mb-5">
+                    <div class="photo-slot w-full h-64 sm:h-96 flex flex-col items-center justify-center text-center p-4" onclick="triggerUpload('photo-1')">
+                        <input type="file" id="photo-1" accept="image/*" class="hidden" onchange="previewImage(event, this)">
+                        <div class="slot-placeholder flex flex-col items-center">
+                            <!-- Ícono SVG de cámara retro -->
+                            <svg class="w-12 h-12 text-gray-600 mb-2" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" />
+                            </svg>
+                            <span class="font-bold text-sm sm:text-base text-gray-800 tracking-wide">[ ESPACIO PARA FOTO ]</span>
+                            <span class="text-xs text-gray-600 mt-1">Cuadro para foto - Haz clic aquí para subir una imagen desde tu dispositivo</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-700 italic mt-1 border-b border-gray-300 pb-1">
+                        Pie de foto: Espacio reservado para captura o imagen principal de la nota.
+                    </p>
+                </div>
+
+                <!-- Entradilla / Cuerpo de nota de prensa -->
+                <div class="text-sm sm:text-base leading-relaxed text-[#222222] columns-1 sm:columns-2 gap-6">
+                    <p class="mb-3">
+                        <strong class="uppercase">REDACCIÓN TAKESHIS NEWS. —</strong> La comunidad amaneció sacudida tras confirmarse el baneo permanente de Takeshi. En fuertes declaraciones exclusivas, el afectado denunció el incumplimiento de los premios prometidos por parte de la administración.
+                    </p>
+                    <p class="mb-3">
+                        Según los antecedentes recopilados para este informe, Takeshi aseguró que nunca recibió el pago acordado de sus 10k ni la entrega del capybara que habría ganado legítimamente en la dinámica oficial. Hasta el cierre de esta edición, no ha existido una respuesta formal que aclare el destino del premio ni los motivos exactos de la expulsión definitiva.
+                    </p>
+                    <a href="#exclusivas" class="retro-link font-bold text-xs uppercase tracking-wide">[ Leer expediente completo &raquo; ]</a>
+                </div>
+            </article>
+
+            <!-- CUADRÍCULA DE NOTICIAS SECUNDARIAS (2 Columnas) -->
+            <section id="reportajes">
+                <div class="border-b-2 border-black mb-6 pb-1 flex items-center justify-between">
+                    <h3 class="font-serif-retro text-xl font-bold uppercase tracking-wide text-black">
+                        Más Noticias y Reportajes
+                    </h3>
+                    <span class="text-xs font-bold text-[#8b0000] uppercase">Sección Comunidad</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+
+                    <!-- NOTICIA 2 -->
+                    <article class="border border-gray-400 bg-[#faf8f4] p-4 flex flex-col justify-between shadow-[3px_3px_0px_rgba(0,0,0,0.12)]">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase text-[#8b0000] tracking-wider block mb-1">
+                                Declaraciones
+                            </span>
+                            <h3 class="font-serif-retro text-xl font-bold leading-snug text-black mb-3">
+                                Dev: "GOAT, la trans tipo Anna, decide todo por mi, le tengo miedo"
+                            </h3>
+                            <div class="photo-slot w-full h-48 mb-3 flex flex-col items-center justify-center text-center p-3" onclick="triggerUpload('photo-2')">
+                                <input type="file" id="photo-2" accept="image/*" class="hidden" onchange="previewImage(event, this)">
+                                <div class="slot-placeholder flex flex-col items-center">
+                                    <svg class="w-8 h-8 text-gray-600 mb-1" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                                    </svg>
+                                    <span class="font-bold text-xs text-gray-800">[ ESPACIO PARA FOTO ]</span>
+                                    <span class="text-[11px] text-gray-600">Cuadro para foto - Rellenar aquí</span>
+                                </div>
+                            </div>
+                            <p class="text-sm text-[#222222] leading-relaxed mb-3">
+                                Una nueva filtración encendió el debate interno luego de que se atribuyeran polémicas frases a Dev respecto a quién toma realmente las decisiones detrás de la administración.
+                            </p>
+                        </div>
+                        <div class="pt-2 border-t border-gray-300 text-right">
+                            <a href="#reportajes" class="retro-link text-xs font-bold">Seguir leyendo &raquo;</a>
+                        </div>
+                    </article>
+
+                    <!-- NOTICIA 3 -->
+                    <article class="border border-gray-400 bg-[#faf8f4] p-4 flex flex-col justify-between shadow-[3px_3px_0px_rgba(0,0,0,0.12)]">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase text-[#8b0000] tracking-wider block mb-1">
+                                Adelanto de Investigación
+                            </span>
+                            <h3 class="font-serif-retro text-xl font-bold leading-snug text-black mb-3">
+                                Pronto reportaje en mi futura web: ¿Por qué nemo es acusado de pedofilia? con capturas y fotos.
+                            </h3>
+                            <div class="photo-slot w-full h-48 mb-3 flex flex-col items-center justify-center text-center p-3" onclick="triggerUpload('photo-3')">
+                                <input type="file" id="photo-3" accept="image/*" class="hidden" onchange="previewImage(event, this)">
+                                <div class="slot-placeholder flex flex-col items-center">
+                                    <svg class="w-8 h-8 text-gray-600 mb-1" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                                    </svg>
+                                    <span class="font-bold text-xs text-gray-800">[ ESPACIO PARA FOTO ]</span>
+                                    <span class="text-[11px] text-gray-600">Cuadro para foto - Rellenar aquí</span>
+                                </div>
+                            </div>
+                            <p class="text-sm text-[#222222] leading-relaxed mb-3">
+                                Se anuncia el próximo lanzamiento de un dossier especial recopilado en la futura plataforma web, el cual promete reunir antecedentes, capturas de pantalla y material fotográfico.
+                            </p>
+                        </div>
+                        <div class="pt-2 border-t border-gray-300 text-right">
+                            <a href="#reportajes" class="retro-link text-xs font-bold">Próximamente &raquo;</a>
+                        </div>
+                    </article>
+
+                    <!-- NOTICIA 4 -->
+                    <article id="comunidad" class="border border-gray-400 bg-[#faf8f4] p-4 flex flex-col justify-between shadow-[3px_3px_0px_rgba(0,0,0,0.12)]">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase text-[#8b0000] tracking-wider block mb-1">
+                                Tecnología &amp; Polémica
+                            </span>
+                            <h3 class="font-serif-retro text-xl font-bold leading-snug text-black mb-3">
+                                Dev "no sabe ni qué es una IP pública 'solo sé usar plantillas básicas'"
+                            </h3>
+                            <div class="photo-slot w-full h-48 mb-3 flex flex-col items-center justify-center text-center p-3" onclick="triggerUpload('photo-4')">
+                                <input type="file" id="photo-4" accept="image/*" class="hidden" onchange="previewImage(event, this)">
+                                <div class="slot-placeholder flex flex-col items-center">
+                                    <svg class="w-8 h-8 text-gray-600 mb-1" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                                    </svg>
+                                    <span class="font-bold text-xs text-gray-800">[ ESPACIO PARA FOTO ]</span>
+                                    <span class="text-[11px] text-gray-600">Cuadro para foto - Rellenar aquí</span>
+                                </div>
+                            </div>
+                            <p class="text-sm text-[#222222] leading-relaxed mb-3">
+                                Críticas técnicas apuntan a la falta de conocimientos básicos en redes y desarrollo por parte del responsable del sitio, generando burlas y comentarios en los foros de usuarios.
+                            </p>
+                        </div>
+                        <div class="pt-2 border-t border-gray-300 text-right">
+                            <a href="#comunidad" class="retro-link text-xs font-bold">Ver comentarios &raquo;</a>
+                        </div>
+                    </article>
+
+                    <!-- NOTICIA 5 -->
+                    <article id="archivo" class="border border-gray-400 bg-[#faf8f4] p-4 flex flex-col justify-between shadow-[3px_3px_0px_rgba(0,0,0,0.12)]">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase text-[#8b0000] tracking-wider block mb-1">
+                                Sociales &amp; Expulsiones
+                            </span>
+                            <h3 class="font-serif-retro text-xl font-bold leading-snug text-black mb-3">
+                                baneadas y humilladas Miranda, Male y Vic. Expulsadas de Sociale
+                            </h3>
+                            <div class="photo-slot w-full h-48 mb-3 flex flex-col items-center justify-center text-center p-3" onclick="triggerUpload('photo-5')">
+                                <input type="file" id="photo-5" accept="image/*" class="hidden" onchange="previewImage(event, this)">
+                                <div class="slot-placeholder flex flex-col items-center">
+                                    <svg class="w-8 h-8 text-gray-600 mb-1" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                                    </svg>
+                                    <span class="font-bold text-xs text-gray-800">[ ESPACIO PARA FOTO ]</span>
+                                    <span class="text-[11px] text-gray-600">Cuadro para foto - Rellenar aquí</span>
+                                </div>
+                            </div>
+                            <p class="text-sm text-[#222222] leading-relaxed mb-3">
+                                En una jornada agitada dentro de Sociale, se confirmó la expulsión masiva de Miranda, Male y Vic en medio de fuertes cruces de mensajes y controversias públicas.
+                            </p>
+                        </div>
+                        <div class="pt-2 border-t border-gray-300 text-right">
+                            <a href="#archivo" class="retro-link text-xs font-bold">Ir al archivo &raquo;</a>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+        </main>
+
+        <!-- Pie de página clásico -->
+        <footer class="bg-[#e8e4db] double-border-t px-4 py-5 text-center text-xs text-[#333333]">
+            <p class="font-serif-retro font-bold text-sm text-black mb-1">
+                Takeshis News: sin miedo y de forma independiente
+            </p>
+            <p class="mb-2">Noticias sin censura, las 24 horas.</p>
+            <div class="space-x-3">
+                <a href="#inicio" class="retro-link">Subir arriba</a>
+                <span>|</span>
+                <a href="#exclusivas" class="retro-link">Exclusivas</a>
+                <span>|</span>
+                <a href="#reportajes" class="retro-link">Reportajes</a>
+                <span>|</span>
+                <a href="#comunidad" class="retro-link">Comunidad</a>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Script sencillo para cargar y previsualizar fotos localmente -->
+    <script>
+        function triggerUpload(inputId) {
+            const input = document.getElementById(inputId);
+            if (input) {
+                input.click();
+            }
+        }
+
+        function previewImage(event, input) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const container = input.parentElement;
+                // Eliminar imagen anterior si existe
+                const existingImg = container.querySelector('img');
+                if (existingImg) {
+                    existingImg.remove();
+                }
+
+                // Ocultar el placeholder de texto/ícono
+                const placeholder = container.querySelector('.slot-placeholder');
+                if (placeholder) {
+                    placeholder.style.display = 'none';
+                }
+
+                // Crear y mostrar la nueva imagen
+                const img = document.createElement('img');
+                img.src = e.target.result;
+                img.alt = 'Foto subida por el usuario';
+                container.appendChild(img);
+
+                // Quitar el padding interno para que la foto ocupe todo el cuadro
+                container.classList.remove('p-4', 'p-3');
+                container.title = 'Haz clic para cambiar la foto';
+            };
+            reader.readAsDataURL(file);
+        }
+    </script>
+</body>
+</html>
